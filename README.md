@@ -26,7 +26,8 @@ the demo app here uses gradients in their place.
 
 - iOS 26 or later
 - Package: Xcode 26 or later (Swift 6.2)
-- Demo app: Xcode 27 (the project uses the new `.xcproj` format)
+- Demo app: Xcode 27 (the project uses the new `.xcproj` format) and iOS 27.2
+  or later
 - No third-party dependencies
 
 ## Install
@@ -34,6 +35,7 @@ the demo app here uses gradients in their place.
 ### Swift Package Manager
 
 The package lives in [`Packages/LiquidGlassProgress`](Packages/LiquidGlassProgress).
+Clone this repository, then add the package from that folder.
 
 **In Xcode:** choose **File › Add Package Dependencies… › Add Local…**, pick
 `Packages/LiquidGlassProgress`, and add the `LiquidGlassProgress` library to
@@ -133,9 +135,9 @@ glass.
 
 ## Demo app
 
-Open `liquid-loading.xcodeproj` and run the **liquid-loading** scheme on an iOS
-26 simulator or device. The screen is kept clean for recording: a wallpaper and
-Safari's bottom bar, nothing else.
+Open `liquid-loading.xcodeproj` and run the **liquid-loading** scheme on a
+simulator or device with iOS 27.2 or later. The screen is kept clean for
+recording: a background and Safari's bottom bar, nothing else.
 
 - **Reload** (the arrow in the address field) runs a page load: irregular
   bursts, a stale lower value the bar ignores, and a two-second stall around
@@ -160,7 +162,7 @@ cd Packages/LiquidGlassProgress
 xcodebuild test -scheme LiquidGlassProgress -destination 'platform=iOS Simulator,name=iPhone 18 Pro'
 ```
 
-Use any iOS 26 simulator you have installed.
+Use any simulator you have installed with iOS 26 or later.
 
 The tests drive the animation engine with simulated time. They check clamping,
 no backwards motion, no overshoot under bursts, the 100% wrap, reset, a new load

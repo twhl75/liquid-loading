@@ -4,8 +4,12 @@ Notable decisions, trade-offs and dead ends from building the Liquid Glass
 progress bar, each with a line on *why*. Raw material for the case study.
 
 Figma source: `liquid-glass-loading`, frame *Safari glow loading line* (node
-14:2). The Dark 90% frame (24:370) and the Light frame (24:519) were the main
-visual references.
+14:2), now on the file's Archive page. The Dark 90% frame (24:370) and the Light
+frame (24:519) were the main visual references.
+
+"The brief" below means the [original PRODUCT.md](https://github.com/twhl75/liquid-loading/blob/b661953/liquid-loading/PRODUCT.md),
+written before the build. The current [PRODUCT.md](liquid-loading/PRODUCT.md)
+describes what shipped.
 
 ---
 
@@ -32,21 +36,21 @@ visual references.
 | Decision | Why |
 |---|---|
 | **The component is the capsule with a content slot**: `LiquidGlassProgressBar(state:) { content }`, with an `EmptyView` init for a bare bar. | The design is the light *on* a glass control, not a separate track. A slot lets the demo rebuild the Safari field exactly while the bar stays generic. Chosen with the user. |
-| **Two states: `idle` and `loading(progress:)`.** | PRODUCT.md proposed five. Indeterminate, success and failure were cut after they were built (see *Scope change*). One value still describes the whole bar. |
-| **Progress is clamped**: NaN and −∞ → 0, +∞ → 1, else `0...1`. | PRODUCT.md requires clamping. NaN needs special handling because `min`/`max` pass it through. |
-| **Tint comes from the environment** (`.tint(_:)`). No custom colour modifiers. | PRODUCT.md asks for standard environment values. Every Figma tint pair turned out to follow one rule (see *Colour*), so one tint is enough. |
+| **Two states: `idle` and `loading(progress:)`.** | The brief proposed five. Indeterminate, success and failure were cut after they were built (see *Scope change*). One value still describes the whole bar. |
+| **Progress is clamped**: NaN and −∞ → 0, +∞ → 1, else `0...1`. | The brief requires clamping. NaN needs special handling because `min`/`max` pass it through. |
+| **Tint comes from the environment** (`.tint(_:)`). No custom colour modifiers. | The brief asks for standard environment values. Every Figma tint pair turned out to follow one rule (see *Colour*), so one tint is enough. |
 | **One size; `controlSize` is not read.** Fills the offered width, 48pt tall, taller only if the content needs it. | Figma has a single size. Inventing small/large variants without a design would be guesswork. The height grows with Dynamic Type content rather than clipping it. |
 | **`.progressViewStyle(.liquidGlass)` adapter** (stretch goal, shipped). | A cheap way to drop the look into existing `ProgressView` code. A `ProgressView` without a value shows plain glass, since the bar has no indeterminate treatment. |
-| **Interactive glass stays off.** The bar uses `.regular`, not `.regular.interactive()`. | PRODUCT.md makes it optional and off by default. The bar is a status display: in Safari the *field* is the button, and that's the caller's job. A progress indicator that reacts to touch suggests it can be pressed. The demo's round buttons use interactive glass, where it belongs. |
+| **Interactive glass stays off.** The bar uses `.regular`, not `.regular.interactive()`. | The brief makes it optional and off by default. The bar is a status display: in Safari the *field* is the button, and that's the caller's job. A progress indicator that reacts to touch suggests it can be pressed. The demo's round buttons use interactive glass, where it belongs. |
 
 ## Rendering
 
 | Decision | Why |
 |---|---|
 | **Glass is native `.glassEffect(.regular, in: Capsule())`.** No blur or gradient stand-in. | Hard requirement. Everything else is light drawn *around* the real material. |
-| **Glow goes in `.background` after `.glassEffect`. Filament goes in `.overlay`.** | Mirrors Figma's layer order: the glass refracts and frosts the glow beneath it, so the light reads as being *inside* the glass, and the filament sits crisp on the rim. |
+| **Glow goes in `.background` after `.glassEffect`. Filament goes in `.overlay`.** | Mirrors Figma's layer order: the glass refracts and frosts the glow beneath it, so the light reads as being *inside* the glass, and the filament sits crisp on the rim. Light mode also repeats part of the glow on top of the glass (see *Colour*). |
 | **Progress is drawn with masks, not by resizing shapes.** The filament is a full-rim `Capsule().strokeBorder`, masked horizontally (head + 22pt feather) and vertically (bottom of the rim only). | Matches Figma's construction exactly. The stroke follows the true capsule curve into the end caps, and moving a mask edge is cheaper and smoother than rebuilding a path every frame. |
-| **No `GlassEffectContainer` / `glassEffectID`.** | PRODUCT.md asks for them *where the glass changes shape*. In this design it never does: every state is the same capsule, and only the light changes. A container would add cost and do nothing. |
+| **No `GlassEffectContainer` / `glassEffectID`.** | The brief asks for them *where the glass changes shape*. In this design it never does: every state is the same capsule, and only the light changes. A container would add cost and do nothing. |
 
 ## Motion
 
@@ -75,7 +79,7 @@ This is handled by cadence (see *Performance*).
 
 All values live in `Motion.swift`.
 
-| Value | PRODUCT.md start | Final | Why |
+| Value | The brief's start | Final | Why |
 |---|---|---|---|
 | Fill spring | response ≈ 0.4 s, damping ≈ 0.85 | **0.35 s, critically damped (ζ = 1)**, and the value is clamped at its target | Figma's motion note says *critically damped ≈ 0.35 s*. A 0.85 damping still overshoots by ~0.6%, which breaks the "never past the real value" rule. ζ = 1 can't overshoot, and the clamp covers numerical error. |
 | Glow trail | – | **0.42 s spring** behind the 0.35 s head | Figma notes a ~40 ms lag. A slightly slower spring gives that lag *and* smears big jumps forward like light, which a fixed delay doesn't. |
@@ -86,7 +90,7 @@ All values live in `Motion.swift`.
 
 ## Scope change: indeterminate, success and failure cut
 
-The first build had all five states from PRODUCT.md. Figma designs none of
+The first build had all five states from the brief. Figma designs none of
 indeterminate, success and failure, so each was decided with the user:
 
 - indeterminate was a short segment gliding back and forth along the rim;
@@ -159,7 +163,7 @@ On 3 December 2026 the user cut all three. **The bar now has only `idle` and
   The only remaining difference is the last 6pt, which run slightly stronger than
   dark into the line.
 - **Light-mode line: the tint itself, not the lifted colour** (changed 4 December
-  2026 after review). Figma draws the light-mode line in #5CB8FF. On device it
+  2026 after review). Figma draws the light-mode line in #5CB8FF. In the app it
   sat on a glow of almost the same blue: about **1.3:1** against the glass just
   above it, so the line barely separated from the light. Apple's system colours
   already ship a darker light-mode variant for contrast on light surfaces
@@ -172,8 +176,8 @@ On 3 December 2026 the user cut all three. **The bar now has only `idle` and
   than the tint, which stops matching the app's accent. The bar's value is also
   exposed to VoiceOver, so the line isn't the only channel. Dark mode keeps the
   lifted line: there, lighter means more contrast.
-- **These two are the places the code deliberately departs from Figma's
-  numbers.**
+- **The code deliberately departs from Figma's colours in three places:** the
+  dark glow's 15% lift, the light-mode glow and the light-mode line.
 - **The filament layer is clipped to the capsule.** The bloom is a blurred
   stroke, and the blur spread about 2pt past the glass edge, showing as a blue
   smudge under the end caps. Clipping keeps all the light inside the glass.
@@ -183,7 +187,7 @@ On 3 December 2026 the user cut all three. **The bar now has only `idle` and
 | Setting | Behaviour | Why |
 |---|---|---|
 | VoiceOver | One element. **Label:** the content (e.g. "apple.com"), or "Loading" when there's none. **Value:** "Not started" or a percentage such as "42%". | As specified. Combining children means the domain and the progress are read together, like in Safari. |
-| VoiceOver throttling | The percentage updates at most **once a second**, with a trailing update so the final value always lands. 100% is reported at once. `.updatesFrequently` is set only while loading. | PRODUCT.md: don't flood VoiceOver. One second keeps up with real loads without chattering. |
+| VoiceOver throttling | The percentage updates at most **once a second**, with a trailing update so the final value always lands. 100% is reported at once. `.updatesFrequently` is set only while loading. | The brief: don't flood VoiceOver. One second keeps up with real loads without chattering. |
 | Reduce Motion | The head **steps** to the new value and the new stretch **fades in over 0.15 s**. No pulse. At 100% the caps light at once. | Matches Figma's "crossfades only" note: no springs, no looping motion. |
 | Reduce Transparency / Increase Contrast | **Glow off. The filament becomes a 2pt solid rim stroke in the tint itself** (no white lift). | From Figma's note. The glow depends on translucency, and a solid stroke stays legible on any background. I left the system's own adaptation of the glass alone, since that's the point of using the native material. |
 | Light / dark | Separate palettes (see *Colour*). | |
@@ -198,8 +202,9 @@ On 3 December 2026 the user cut all three. **The bar now has only `idle` and
   - **full rate** for any motion.
 
   A new state or setting always restarts it at full rate.
-  **Why:** the demo shows 9 bars at once. Rendering them all every frame cost
-  ~35% CPU in the simulator; with cadence it's ~17–20%.
+  **Why:** an early version of the demo showed 9 bars at once. Rendering them
+  all every frame cost ~35% CPU in the simulator; with cadence it was ~17–20%.
+  Today's demo shows one bar, but an app can still show several.
 - **Frame steps are clamped to 1/20 s**, and springs integrate in 1/240 s
   sub-steps. A dropped frame or a paused timeline can't make a spring explode
   or jump, and motion is the same at 60 and 120 Hz.
@@ -211,7 +216,7 @@ On 3 December 2026 the user cut all three. **The bar now has only `idle` and
 
 - **One clean screen, for recording** (simplified 6 December 2026, after review).
   It used to stack idle and five progress levels with replay buttons, four
-  simulated loads, a scrubber and an appearance panel. Now it's a wallpaper and
+  simulated loads, a scrubber and an appearance panel. Now it's a background and
   Safari's bottom bar:
   - **Reload** in the address field runs one load. It's the old "bursty"
     script with the stall moved from near the end to the middle (2 s at 53%),
@@ -225,7 +230,7 @@ On 3 December 2026 the user cut all three. **The bar now has only `idle` and
 
   The per-state views remain as Xcode Previews.
 - **Three test backgrounds:** two photos (a lake by day and the same scene at
-  night, supplied for the demo) and flat. PRODUCT.md notes glass reads very
+  night, supplied for the demo) and flat. The brief notes glass reads very
   differently over photos and flat colour. The earlier mesh-gradient stand-ins
   and the Blossom background were dropped. The published code swaps the two
   photos for gradients in similar colours, because the photos aren't ours to
@@ -234,8 +239,9 @@ On 3 December 2026 the user cut all three. **The bar now has only `idle` and
   (`\._accessibilityReduceMotion`, `\._accessibilityReduceTransparency`,
   `\._colorSchemeContrast`). The public ones are read-only. These keys are used
   only in the demo and previews, never in the package.
-- **The bursty load** is PRODUCT.md's example exactly: 0.10 → 0.15 → 0.90
-  within 200 ms. It also sends a stale lower value, to show it being ignored.
+- **The brief's burst example is a unit test, not a demo.** 0.10 → 0.15 → 0.90
+  within 200 ms used to be its own load in the demo. The test for overshoot now
+  covers it, and the demo's one load has a gentler burst.
 
 ## Tooling and project
 
