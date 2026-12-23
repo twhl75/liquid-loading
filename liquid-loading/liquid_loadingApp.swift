@@ -11,7 +11,7 @@ import SwiftUI
 struct liquid_loadingApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            GalleryView()
         }
     }
 }
