@@ -171,3 +171,8 @@ arriving mid-reset, the pulse, and Reduce Motion.
 [`DECISIONS.md`](DECISIONS.md) records how the Figma design was read, the
 final motion numbers and why each landed where it did, the states Figma didn't
 cover and why they were later cut, and what still needs checking on a physical device.
+
+## Licence
+
+[MIT](LICENSE). The background photos visible in the demo video and still aren't
+covered by it.
