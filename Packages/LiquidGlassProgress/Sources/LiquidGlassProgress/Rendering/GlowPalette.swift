@@ -65,7 +65,7 @@ struct GlowPalette: Equatable {
     /// the glow is repeated on top of the glass, under the content
     /// (`glowOnGlass`), where it keeps the tint's hue; the part under the glass
     /// still gives the refraction. Measured on the Flat background, the result
-    /// matches dark mode's falloff and chroma (see DECISIONS.md). The line is the
+    /// matches dark mode's falloff and chroma. The line is the
     /// tint unlifted: system colours already have a darker light-mode variant for
     /// contrast on light surfaces.
     static let light = GlowPalette(

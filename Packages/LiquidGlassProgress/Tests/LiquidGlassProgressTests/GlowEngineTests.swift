@@ -1,7 +1,7 @@
 import Testing
 @testable import LiquidGlassProgress
 
-/// The engine is where the PRODUCT.md rules live, so they are tested here at a
+/// The engine is where the motion rules live, so they are tested here at a
 /// 120 Hz frame step rather than by eye.
 @MainActor
 struct GlowEngineTests {

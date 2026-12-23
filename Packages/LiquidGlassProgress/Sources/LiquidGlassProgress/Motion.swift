@@ -2,8 +2,8 @@ import CoreGraphics
 
 /// Every timing and geometry number the bar uses, in one place.
 ///
-/// Geometry comes from the Figma mockup. Timings start from PRODUCT.md and the
-/// Figma motion notes; DECISIONS.md records why each one landed where it did.
+/// Geometry comes from the Figma mockup. Timings started from the Figma motion
+/// notes and were then tuned in the app.
 enum Motion {
     // MARK: Geometry (points, from Figma)
 
