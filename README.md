@@ -26,7 +26,7 @@ the demo app here uses gradients in their place.
 
 - iOS 26 or later
 - Package: Xcode 26 or later (Swift 6.2)
-- Demo app: Xcode 27 (the project uses the new `.xcproj` format) and iOS 27.2
+- Demo app: Xcode 27 (the project uses the new `.xcproj` format) and iOS 26
   or later
 - No third-party dependencies
 
@@ -136,7 +136,7 @@ glass.
 ## Demo app
 
 Open `liquid-loading.xcodeproj` and run the **liquid-loading** scheme on a
-simulator or device with iOS 27.2 or later. The screen is kept clean for
+simulator or device with iOS 26 or later. The screen is kept clean for
 recording: a background and Safari's bottom bar, nothing else.
 
 - **Reload** (the arrow in the address field) runs a page load: irregular
