@@ -4,12 +4,16 @@ A SwiftUI progress bar for iOS 26 built on Apple's native Liquid Glass. A 1pt
 filament runs along the bottom rim of a glass capsule, and light rises into the
 glass beneath it, the way Safari's address field shows a page loading.
 
-<img src="Docs/gallery.png" width="720" alt="The demo app in dark mode: Safari's bottom bar halfway through a page load, with blue light rising into the glass address field">
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="Docs/gallery.png">
+  <img src="Docs/demo.webp" alt="The demo app: Safari's bottom bar as a page loads, with blue light running along the glass address field, first in dark mode and then in light">
+</picture>
 
-**[Watch the demo (14 s)](Docs/demo.mp4)**. It shows one page load in dark mode
-and the same load in light: progress arrives in bursts, stalls while the glow
-pulses, then finishes and fades out. The video was recorded over two photos;
-the demo app here uses gradients in their place.
+The demo shows one page load in dark mode and the same load in light: progress
+arrives in bursts, stalls while the glow pulses, then finishes and fades out. It
+was recorded over two photos; the demo app here uses gradients in their place.
+[Download the full-quality video](https://github.com/twhl75/liquid-loading/raw/main/Docs/demo.mp4)
+(1080p at 60 fps, 10 MB).
 
 - **Two states:** idle and loading. Progress eases toward each new value, the
   glow pulses while the load is unfinished, and returning to idle fades the
